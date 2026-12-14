@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Preço 3D</title>
-<meta name="description" content="Calculadora de preço para peças de impressão 3D.">
+<meta name="description" content="Calculadora de preço para peças de impressão 3D, com orçamento para o cliente em PDF ou WhatsApp.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
@@ -73,6 +73,35 @@ legend{font-weight:600;padding:0 6px;margin-left:-6px}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.cupom{position:static}
 .fixa{display:flex;position:fixed;left:0;right:0;bottom:0;justify-content:space-between;align-items:center;gap:12px;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:1px solid var(--line);z-index:5}
 .fixa b{font-size:22px;font-weight:600;white-space:nowrap}.fixa small{color:var(--mut);font-size:13px}}
+[hidden]{display:none!important}
+.orc{margin-top:clamp(40px,6vw,72px);padding-top:clamp(28px,4vw,40px);border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.1;letter-spacing:-.015em;font-weight:600;margin:0 0 6px}
+.grid.g2{grid-template-columns:minmax(0,1fr) minmax(0,520px)}
+.prev{position:sticky;top:16px}
+.folha{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);font-size:15px}
+.fh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--acc)}
+.fh b{display:block;font-size:20px;font-weight:600;line-height:1.2}
+.fh small,.para small{display:block;color:var(--mut);font-size:13px}
+.fr{text-align:right}.fr b{font-size:16px}
+.para{margin:14px 0}.para b{display:block;font-size:17px;font-weight:600}
+.scroll{overflow-x:auto}
+.it th{font-size:13px;color:var(--mut);font-weight:500;text-align:left;padding:6px 0}
+.it th:not(:first-child),.it td:not(:first-child){text-align:right;white-space:nowrap;padding-left:10px;font-variant-numeric:tabular-nums}
+.tt{margin-top:6px}.tt td{border-top:0;padding:3px 0}.tt td:first-child{color:var(--mut)}.tt td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tt tr.fim td{font-size:20px;font-weight:600;color:var(--ink);border-top:1px solid var(--line);padding-top:8px}
+.cond{margin:16px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:14px}
+.cond dt{color:var(--mut)}.cond dd{margin:0}
+.obs{margin:12px 0 0;font-size:14px;white-space:pre-wrap}
+.interno{font-size:14px;color:var(--mut);margin:12px 2px}.interno b{color:var(--ink);font-weight:600}
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:0}
+.item .in:first-child{grid-column:1/-1}
+button.x{padding:0;width:44px;font-size:22px;color:var(--mut)}
+.vazio{color:var(--mut);font-size:14px;margin:0 0 12px}
+.in textarea{flex:1;font:inherit;font-size:16px;border:0;background:transparent;color:var(--ink);padding:10px 12px;min-height:84px;resize:vertical;outline:none}
+.full{grid-column:1/-1}
+.f>.in{display:flex}
+@media(max-width:900px){.grid.g2{grid-template-columns:minmax(0,1fr)}.prev{position:static}}
 </style>
 </head>
 <body>
@@ -89,16 +118,34 @@ legend{font-weight:600;padding:0 6px;margin-left:-6px}
     <table><tbody id="tabela"></tbody></table>
     <div class="kpis" id="kpis"></div>
     <div class="acoes">
-      <button class="pri" id="copiar" type="button">Copiar orçamento</button>
+      <button class="pri" id="addorc" type="button">Adicionar ao orçamento</button>
       <button class="sec" id="restaurar" type="button">Restaurar padrão</button>
     </div>
     <p class="status" id="status"></p>
-    <textarea id="fallback" readonly aria-label="Texto do orçamento"></textarea>
     <p class="nota">Valores iniciais são exemplo (crucifixo de 20 cm, peso e tempo estimados). Troque pelos números reais.</p>
   </aside>
 </div>
+<section class="orc" id="orcamento" aria-labelledby="ot">
+<h2 id="ot">Orçamento para o cliente</h2>
+<p class="sub">Junte as peças, ajuste as condições e mande em PDF ou direto no WhatsApp. O cliente vê só o preço, nunca os seus custos.</p>
+<div class="grid g2">
+  <div id="oform"></div>
+  <div class="prev">
+    <div class="folha" id="folha" aria-live="polite"></div>
+    <p class="interno" id="interno"></p>
+    <div class="acoes">
+      <button class="pri" id="opdf" type="button" hidden>Baixar PDF</button>
+      <button class="pri" id="ozap" type="button">Copiar para WhatsApp</button>
+      <button class="sec" id="onovo" type="button">Novo orçamento</button>
+    </div>
+    <p class="status" id="ostatus"></p>
+    <textarea id="fallback" readonly aria-label="Texto do orçamento"></textarea>
+  </div>
+</div>
+</section>
 </div>
 <div class="fixa"><small id="fixaQ">por unidade</small><b id="fixaP">R$ 0,00</b></div>
+<script src="jspdf.umd.min.js"></script>
 <script>
 {
 const G=[
@@ -146,9 +193,10 @@ $("form").innerHTML=G.map(g=>`<fieldset><legend>${g.t}</legend><div class="campo
  const ctl=c.sel?`<select id="${c.id}">${c.sel.map(o=>`<option value="${o[0]}"${String(o[0])===String(v)?" selected":""}>${o[1]}</option>`).join("")}</select>`
   :`<input id="${c.id}" ${c.txt?'type="text"':'type="text" inputmode="decimal"'} value="${v}" autocomplete="off">`;
  return `<label class="f" for="${c.id}"><span>${c.l}</span><span class="in">${ctl}${c.u?`<em>${c.u}</em>`:""}</span>${c.h?`<small>${c.h}</small>`:""}</label>`}).join("")}</div></fieldset>`).join("");
-const num=id=>{const n=parseFloat(String($(id).value).replace(/\s/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."));return isFinite(n)&&n>0?n:0};
+const P=s=>{const n=parseFloat(String(s).replace(/\s/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."));return isFinite(n)&&n>0?n:0};
+const num=id=>P($(id).value);
 const COR={mat:"#e4572e",ene:"#f2a541",maq:"#5c6b73",fal:"#a3acb1",mao:"#3d5a80",mod:"#8e7dbe",ext:"#c9bea8",tax:"#b0413e",luc:"#2f9e44"};
-let texto="";
+let atual=null;
 function calc(){
  const q=Math.max(1,Math.round(num("qtd")||1));
  const h=num("horas")+num("minutos")/60;
@@ -177,15 +225,148 @@ function calc(){
  $("kpis").innerHTML=[["Custo por unidade",fm(custo)],["Preço mínimo, sem lucro",fm(minimo)],["Lucro por hora de máquina",h>0?fm(luc/h):"—"],["Filamento no pedido",`${Math.round(num("gramas")*q)} g`]]
   .map(k=>`<div class="kpi"><small>${k[0]}</small><b>${esc(k[1])}</b></div>`).join("");
  const nome=$("nome").value.trim()||"Peça impressa em 3D";
- texto=`Orçamento: ${nome}\nQuantidade: ${q} un\nValor unitário: ${fm(preco)}`+(q>1?`\nTotal: ${fm(preco*q)}`:"");
+ atual={d:nome,q:String(q),p:preco.toFixed(2).replace(".",","),c:custo,f:fee};
+ orc();
 }
 function salvar(){const o={};CAMPOS.forEach(c=>o[c.id]=$(c.id).value);try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}return o}
 $("form").addEventListener("input",()=>{calc();salvar()});
 $("form").addEventListener("change",()=>{calc();salvar()});
-$("copiar").addEventListener("click",async()=>{
- try{await navigator.clipboard.writeText(texto);$("status").textContent="Orçamento copiado. É só colar no WhatsApp.";$("fallback").style.display="none"}
- catch(e){const t=$("fallback");t.value=texto;t.style.display="block";t.select();$("status").textContent="Não deu para copiar direto. Selecione o texto abaixo e copie."}
-});
+const st=(el,msg,lb,fn)=>{el.textContent=msg;if(lb){const b=document.createElement("button");b.type="button";b.className="sec";b.textContent=lb;b.addEventListener("click",fn);el.append(b)}};
+const nn=n=>/^\d+$/.test(n)?n.padStart(4,"0"):n;
+const OK="calc3d.orc.v1";
+const OG=[
+ {t:"Cliente",c:[
+  {k:"cliente",l:"Nome do cliente",d:"",txt:1},
+  {k:"fone",l:"WhatsApp do cliente",d:"",txt:1,h:"Opcional, sai no orçamento"}]},
+ {t:"Condições",c:[
+  {k:"prazo",l:"Prazo de produção",u:"dias úteis",d:5},
+  {k:"validade",l:"Validade do orçamento",u:"dias",d:7},
+  {k:"frete",l:"Frete ou entrega",u:"R$",d:0},
+  {k:"desc",l:"Desconto",u:"R$",d:0},
+  {k:"sinal",l:"Sinal para começar",u:"%",d:50,h:"0 para não pedir sinal"},
+  {k:"pag",l:"Formas de pagamento",d:"Pix, cartão ou dinheiro",txt:1},
+  {k:"entrega",l:"Como entrega",d:"Retirada ou entrega combinada",txt:1,full:1},
+  {k:"obs",l:"Observações",d:"",area:1,full:1,h:"Cor, material, tamanho, o que o cliente precisa aprovar"}]},
+ {t:"Seus dados no orçamento",c:[
+  {k:"loja",l:"Seu nome ou do ateliê",d:"",txt:1},
+  {k:"contato",l:"Seu contato",d:"",txt:1,h:"WhatsApp, Instagram ou e-mail"},
+  {k:"num",l:"Número do orçamento",d:1,txt:1,h:"Sobe sozinho a cada orçamento novo"}]}
+];
+const OC=OG.flatMap(g=>g.c);
+let OS={};
+try{OS=JSON.parse(localStorage.getItem(OK)||"{}")||{}}catch(e){OS={}}
+const OF=OS.f||{};
+let itens=Array.isArray(OS.it)?OS.it:[];
+const oid=k=>"o_"+k;
+const ov=c=>c.k in OF?OF[c.k]:(c.txt||c.area?String(c.d):fmtNum(c.d));
+const campo=c=>{const id=oid(c.k),v=ov(c);
+ const ctl=c.area?`<textarea id="${id}" rows="3">${esc(v)}</textarea>`:`<input id="${id}" type="text"${c.txt?"":' inputmode="decimal"'} value="${esc(v)}" autocomplete="off">`;
+ return `<label class="f${c.full?" full":""}" for="${id}"><span>${c.l}</span><span class="in">${ctl}${c.u?`<em>${c.u}</em>`:""}</span>${c.h?`<small>${c.h}</small>`:""}</label>`};
+const grupo=g=>`<fieldset><legend>${g.t}</legend><div class="campos">${g.c.map(campo).join("")}</div></fieldset>`;
+$("oform").innerHTML=grupo(OG[0])+`<fieldset><legend>Peças do orçamento</legend><div id="itens"></div></fieldset>`+OG.slice(1).map(grupo).join("");
+const ox=k=>$(oid(k)).value;
+function osalva(){const f={};OC.forEach(c=>f[c.k]=ox(c.k));try{localStorage.setItem(OK,JSON.stringify({f,it:itens}))}catch(e){}return f}
+function ritens(){
+ $("itens").innerHTML=itens.length?itens.map((it,i)=>`<div class="item"><span class="in"><input id="it_d${i}" data-i="${i}" data-k="d" type="text" value="${esc(it.d)}" aria-label="Descrição da peça ${i+1}" autocomplete="off"></span><span class="in"><input id="it_q${i}" data-i="${i}" data-k="q" type="text" inputmode="numeric" value="${esc(it.q)}" aria-label="Quantidade da peça ${i+1}" autocomplete="off"><em>un</em></span><span class="in"><input id="it_p${i}" data-i="${i}" data-k="p" type="text" inputmode="decimal" value="${esc(it.p)}" aria-label="Valor unitário da peça ${i+1}" autocomplete="off"><em>R$/un</em></span><button class="sec x" type="button" data-rm="${i}" aria-label="Tirar a peça ${i+1} do orçamento">×</button></div>`).join("")
+  :`<p class="vazio">Nenhuma peça na lista: o orçamento usa a peça calculada acima. Para juntar várias, calcule cada uma e toque em Adicionar ao orçamento.</p>`;
+}
+const linhas=()=>(itens.length?itens:(atual?[atual]:[])).map(it=>{const q=Math.max(1,Math.round(P(it.q)||1)),p=P(it.p);return{d:String(it.d||"").trim()||"Peça impressa em 3D",q,p,t:q*p,c:(+it.c||0)*q,f:+it.f||0}});
+const df=d=>d.toLocaleDateString("pt-BR");
+function conta(){
+ const L=linhas(),sub=L.reduce((a,l)=>a+l.t,0),desc=Math.min(P(ox("desc")),sub),frete=P(ox("frete")),total=sub-desc+frete;
+ const vd=Math.round(P(ox("validade"))),h=new Date(),val=new Date(h.getFullYear(),h.getMonth(),h.getDate()+vd);
+ return{L,sub,desc,frete,total,vd,sinal:Math.min(P(ox("sinal")),100),prazo:Math.round(P(ox("prazo"))),
+  custo:L.reduce((a,l)=>a+l.c,0),lucro:L.reduce((a,l)=>a+l.t*(1-l.f)-l.c,0)-desc,
+  hoje:df(h),val:df(val),num:nn(ox("num").trim()||"1"),cli:ox("cliente").trim(),fone:ox("fone").trim(),pag:ox("pag").trim(),ent:ox("entrega").trim(),obs:ox("obs").trim(),loja:ox("loja").trim(),cont:ox("contato").trim()};
+}
+const conds=o=>[
+ o.prazo>0&&["Prazo de produção",`${o.prazo} ${o.prazo===1?"dia útil":"dias úteis"} após a confirmação`],
+ o.pag&&["Pagamento",o.pag],
+ o.sinal>0&&["Sinal",o.sinal>=100?"Pagamento integral para começar":`${fmtNum(o.sinal)}% para começar (${fm(o.total*o.sinal/100)}), o restante na entrega`],
+ o.ent&&["Entrega",o.ent],
+ ["Validade",`Até ${o.val}`]
+].filter(Boolean);
+const somas=o=>[(o.desc>0||o.frete>0)&&["Subtotal",fm(o.sub)],o.desc>0&&["Desconto","- "+fm(o.desc)],o.frete>0&&["Frete",fm(o.frete)]].filter(Boolean);
+function orc(){
+ const o=conta();
+ $("folha").innerHTML=`<div class="fh"><div><b>${esc(o.loja||"Orçamento")}</b>${o.cont?`<small>${esc(o.cont)}</small>`:""}</div><div class="fr"><b>Orçamento nº ${esc(o.num)}</b><small>Emitido em ${o.hoje}</small><small>Válido até ${o.val}</small></div></div>`
+ +`<div class="para"><small>Para</small><b>${esc(o.cli||"Nome do cliente")}</b>${o.fone?`<small>${esc(o.fone)}</small>`:""}</div>`
+ +`<div class="scroll"><table class="it"><thead><tr><th>Peça</th><th>Qtd</th><th>Unitário</th><th>Total</th></tr></thead><tbody>${o.L.map(l=>`<tr><td>${esc(l.d)}</td><td>${l.q}</td><td>${fm(l.p)}</td><td>${fm(l.t)}</td></tr>`).join("")}</tbody></table></div>`
+ +`<table class="tt"><tbody>${somas(o).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}<tr class="fim"><td>Total</td><td>${fm(o.total)}</td></tr></tbody></table>`
+ +`<dl class="cond">${conds(o).map(c=>`<dt>${c[0]}</dt><dd>${esc(c[1])}</dd>`).join("")}</dl>`+(o.obs?`<p class="obs">${esc(o.obs)}</p>`:"");
+ $("interno").innerHTML=`Só você vê: custo ${fm(o.custo)} · lucro estimado <b>${fm(o.lucro)}</b>${o.desc>0?", já com o desconto":""}`;
+}
+function zap(o){
+ const s=[`*Orçamento nº ${o.num}*${o.loja?` · ${o.loja}`:""}`,"",o.cli?`Olá, ${o.cli}! Segue o orçamento:`:"Segue o orçamento:",""];
+ o.L.forEach(l=>s.push(`• ${l.d}: ${l.q} un × ${fm(l.p)} = ${fm(l.t)}`));
+ s.push("");somas(o).forEach(r=>s.push(`${r[0]}: ${r[1]}`));
+ s.push(`*Total: ${fm(o.total)}*`,"");
+ conds(o).forEach(c=>s.push(`${c[0]}: ${c[1]}`));
+ if(o.obs)s.push("",o.obs);
+ if(o.cont)s.push("",o.cont);
+ return s.join("\n");
+}
+const lp=s=>String(s).replace(/[  ]/g," ").replace(/[–—]/g,"-").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/•/g,"-").replace(/[^\x00-\xff]/g,"");
+function gerarPDF(o){
+ const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
+ const R=192,M=18,ink=[29,28,26],mut=[107,102,94];
+ const cor=c=>doc.setTextColor(c[0],c[1],c[2]);
+ const fnt=(s,z)=>{doc.setFont("helvetica",s);doc.setFontSize(z)};
+ const linha=()=>{doc.setDrawColor(228,223,214);doc.setLineWidth(.2);doc.line(M,y,R,y)};
+ let y=22;
+ fnt("bold",18);cor(ink);
+ const lj=doc.splitTextToSize(lp(o.loja||"Orçamento"),105);doc.text(lj,M,y);y+=(lj.length-1)*7;
+ if(o.cont){fnt("normal",10);cor(mut);y+=6;const c=doc.splitTextToSize(lp(o.cont),105);doc.text(c,M,y);y+=(c.length-1)*4.5}
+ fnt("bold",12);cor(ink);doc.text(lp(`Orçamento nº ${o.num}`),R,21,{align:"right"});
+ fnt("normal",10);cor(mut);doc.text(lp(`Emitido em ${o.hoje}`),R,27,{align:"right"});doc.text(lp(`Válido até ${o.val}`),R,32,{align:"right"});
+ y=Math.max(y,32)+6;
+ doc.setDrawColor(228,87,46);doc.setLineWidth(.7);doc.line(M,y,R,y);y+=10;
+ fnt("normal",9);cor(mut);doc.text("Para",M,y);y+=6;
+ fnt("bold",13);cor(ink);doc.text(lp(o.cli||"Cliente"),M,y);
+ if(o.fone){y+=5.5;fnt("normal",10);cor(mut);doc.text(lp(o.fone),M,y)}
+ y+=13;
+ const cab=()=>{fnt("bold",9);cor(mut);doc.text(lp("Peça"),M,y);doc.text("Qtd",128,y,{align:"right"});doc.text(lp("Unitário"),160,y,{align:"right"});doc.text("Total",R,y,{align:"right"});y+=3;linha();y+=6};
+ const quebra=h=>{if(y+h>272){doc.addPage();y=22;return 1}return 0};
+ cab();
+ o.L.forEach(l=>{fnt("normal",10.5);const t=doc.splitTextToSize(lp(l.d),95);if(quebra(t.length*5+4))cab();fnt("normal",10.5);cor(ink);
+  doc.text(t,M,y);doc.text(String(l.q),128,y,{align:"right"});doc.text(lp(fm(l.p)),160,y,{align:"right"});doc.text(lp(fm(l.t)),R,y,{align:"right"});
+  y+=(t.length-1)*5+3;linha();y+=6});
+ y+=1;quebra(34);
+ somas(o).forEach(r=>{fnt("normal",10.5);cor(mut);doc.text(lp(r[0]),128,y);cor(ink);doc.text(lp(r[1]),R,y,{align:"right"});y+=6});
+ fnt("bold",14);cor(ink);doc.text("Total",128,y+1);doc.text(lp(fm(o.total)),R,y+1,{align:"right"});y+=14;
+ conds(o).forEach(c=>{fnt("normal",10);const t=doc.splitTextToSize(lp(c[1]),R-M-44);quebra(t.length*5+2);fnt("bold",10);cor(ink);doc.text(lp(c[0]),M,y);fnt("normal",10);doc.text(t,M+44,y);y+=t.length*5+2});
+ if(o.obs){y+=4;fnt("normal",10);cor(mut);doc.splitTextToSize(lp(o.obs),R-M).forEach(t=>{quebra(5);doc.text(t,M,y);y+=5})}
+ const n=doc.getNumberOfPages();
+ for(let i=1;i<=n;i++){doc.setPage(i);fnt("normal",8.5);cor(mut);doc.text(lp(`Orçamento nº ${o.num} · válido até ${o.val}`),M,287);if(n>1)doc.text(`${i}/${n}`,R,287,{align:"right"})}
+ return doc.output("blob");
+}
+$("oform").addEventListener("input",e=>{const t=e.target;if(t.dataset.k){const it=itens[+t.dataset.i];if(it)it[t.dataset.k]=t.value}osalva();orc()});
+$("oform").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;const i=+b.dataset.rm,fora=itens.splice(i,1)[0];ritens();osalva();orc();
+ st($("ostatus"),`${fora.d||"A peça"} saiu do orçamento.`,"Desfazer",()=>{itens.splice(i,0,fora);ritens();osalva();orc();st($("ostatus"),"A peça voltou.")})});
+$("addorc").addEventListener("click",()=>{itens.push(Object.assign({},atual));ritens();osalva();orc();
+ st($("status"),`${atual.d} entrou no orçamento nº ${nn(ox("num").trim()||"1")}. ${itens.length} ${itens.length>1?"peças":"peça"} na lista.`,"Ver orçamento",()=>$("orcamento").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}))});
+$("ozap").addEventListener("click",async()=>{const tx=zap(conta());
+ try{await navigator.clipboard.writeText(tx);$("fallback").style.display="none";st($("ostatus"),"Copiado. É só colar na conversa do cliente no WhatsApp.")}
+ catch(e){const t=$("fallback");t.value=tx;t.style.display="block";t.select();st($("ostatus"),"Não deu para copiar direto. Selecione o texto abaixo e copie.")}});
+$("onovo").addEventListener("click",()=>{const antes={f:osalva(),it:itens.slice()};const n=parseInt(ox("num"),10);
+ $(oid("num")).value=isFinite(n)?String(n+1):ox("num");["cliente","fone","obs"].forEach(k=>$(oid(k)).value="");["frete","desc"].forEach(k=>$(oid(k)).value="0");
+ itens=[];ritens();osalva();orc();
+ st($("ostatus"),`Orçamento nº ${nn(ox("num").trim()||"1")} começado em branco.`,"Desfazer",()=>{OC.forEach(c=>$(oid(c.k)).value=antes.f[c.k]);itens=antes.it;ritens();osalva();orc();st($("ostatus"),"O orçamento anterior voltou.")})});
+// PDF: no celular abre o compartilhar (manda direto no WhatsApp); no computador baixa o arquivo
+const podeEnviar=()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File(["x"],"t.pdf",{type:"application/pdf"})]}))&&matchMedia("(pointer:coarse)").matches}catch(e){return false}};
+if(window.jspdf){$("opdf").hidden=false;$("ozap").className="sec";if(podeEnviar())$("opdf").textContent="Enviar PDF"}
+$("opdf").addEventListener("click",async()=>{const o=conta();let blob;
+ try{blob=gerarPDF(o)}catch(e){st($("ostatus"),"Não consegui montar o PDF. Use Copiar para WhatsApp.");return}
+ const nome=`Orçamento ${o.num}${o.cli?" - "+o.cli:""}.pdf`.replace(/[\\/:*?"<>|]/g,"");
+ const arq=new File([blob],nome,{type:"application/pdf"});
+ if(podeEnviar()){
+  try{await navigator.share({files:[arq],title:nome});st($("ostatus"),"PDF enviado.");return}
+  catch(e){if(e&&e.name==="AbortError"){st($("ostatus"),"Envio cancelado.");return}}
+ }
+ const a=document.createElement("a");a.href=URL.createObjectURL(arq);a.download=nome;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+ st($("ostatus"),"PDF baixado. Agora é só mandar o arquivo para o cliente.")});
+ritens();
 $("restaurar").addEventListener("click",()=>{
  const antes=salvar();
  CAMPOS.forEach(c=>$(c.id).value=c.txt||c.sel?c.d:fmtNum(c.d));
